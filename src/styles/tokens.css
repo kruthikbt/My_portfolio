@@ -1,0 +1,26 @@
+:root {
+  /* Deep Space Surfaces */
+  --bg-void: #02050e;
+  --bg-navy: #050b1a;
+  --bg-nebula: #0a142d;
+  --bg-glass: rgba(8, 17, 38, 0.56);
+  --bg-glass-strong: rgba(7, 15, 34, 0.78);
+
+  /* Luminous Accents */
+  --accent-electric: #3b82f6;
+  --accent-cyan: #22d3ee;
+  --accent-violet: #8b5cf6;
+  --accent-ice: #e0f2fe;
+
+  /* Borders & Glows */
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-glow: rgba(34, 211, 238, 0.34);
+  --glow-cyan: 0 0 28px rgba(34, 211, 238, 0.24);
+  --glow-blue: 0 0 32px rgba(59, 130, 246, 0.28);
+  --glow-violet: 0 0 28px rgba(139, 92, 246, 0.22);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}

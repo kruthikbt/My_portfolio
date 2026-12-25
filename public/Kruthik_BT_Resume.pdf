@@ -1,0 +1,68 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 1503 >> stream
+BT
+/F1 18 Tf
+54 745 Td
+(KRUTHIK BT) Tj
+/F1 10 Tf
+0 -20 Td
+(Computer Science Engineering Student [AI & Machine Learning] | Bengaluru, India) Tj
+0 -15 Td
+(Developer | AI/ML Enthusiast | Freelancer) Tj
+0 -15 Td
+(Email: kruthik.bt@neuralcosmos.dev) Tj
+0 -15 Td
+(------------------------------------------------------------------------) Tj
+0 -15 Td
+(PROFILE) Tj
+0 -15 Td
+(Engineering student passionate about creating interactive websites,) Tj
+0 -15 Td
+(intelligent applications, automation workflows, and practical digital solutions.) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(CORE CAPABILITIES) Tj
+0 -15 Td
+(- AI & Machine Learning: Python, PyTorch, Scikit-Learn, RAG/LLMs, OpenCV) Tj
+0 -15 Td
+(- Web Development: React, Vite, JavaScript, Three.js, React Three Fiber, Tailwind CSS) Tj
+0 -15 Td
+(- App Development: React Native, Expo, Offline-First Architecture, REST APIs) Tj
+0 -15 Td
+(- Programming & Automation: Data Structures & Algorithms, CLI Tooling, Webhooks, Docker) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(SELECTED PROJECTS) Tj
+0 -15 Td
+(1. NeuroPulse Vision Engine - Real-time anomaly detection & telemetry [Python, PyTorch, React]) Tj
+0 -15 Td
+(2. Aetheris 3D Product Studio - Interactive WebGL configurator [Three.js, R3F, GSAP]) Tj
+0 -15 Td
+(3. OrbitSync Campus & Task App - Cross-platform productivity companion [React Native, Expo]) Tj
+0 -15 Td
+(4. FlowForge Automation Suite - Event-driven workflow orchestrator [Python, Node.js]) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(AVAILABILITY: Open to Freelance Projects) Tj
+0 -15 Td
+ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001795 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1865
+%%EOF
