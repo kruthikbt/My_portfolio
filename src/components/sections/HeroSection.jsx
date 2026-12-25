@@ -36,7 +36,6 @@ export function HeroSection() {
       aria-label="Enter My Digital World — Hero"
       className="relative min-h-screen flex flex-col justify-between pt-28 pb-8 px-4 sm:px-6"
     >
-      {/* Main Hero Grid: Left Content cleanly shielded from 3D overlap */}
       <div className="mx-auto max-w-6xl w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <motion.div
           variants={HERO_CONTAINER}
@@ -101,7 +100,6 @@ export function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* Right visual breathing zone dedicated to the interactive 3D core */}
         <div className="hidden lg:block lg:col-span-5" aria-hidden="true" />
       </div>
 

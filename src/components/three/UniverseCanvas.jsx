@@ -3,9 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { AdaptiveDpr, Environment, Lightformer } from '@react-three/drei';
 import { CameraRig } from './CameraRig';
 import { StarfieldNebula } from './StarfieldNebula';
-import { NeuralCore } from './NeuralCore';
 import { PrecisionMeridian } from './PrecisionMeridian';
-import { KineticWaveField } from './KineticWaveField';
 import { IdentityMonoliths } from './IdentityMonoliths';
 import { SkillConstellation } from './SkillConstellation';
 import { ProjectSatellites } from './ProjectSatellites';
@@ -53,7 +51,6 @@ function detectWebGL() {
  * even while HTML overlay buttons sit above the canvas.
  */
 export function UniverseCanvas({
-  sceneMode = 'meridian',
   scrollProgressRef,
   activeSkillDomain,
   activeProjectCategory,
@@ -134,34 +131,16 @@ export function UniverseCanvas({
               isMobile={isMobile}
             />
             <StarfieldNebula
-              count={sceneMode === 'wave' ? (isMobile ? 90 : 160) : isMobile ? 220 : 440}
+              count={isMobile ? 220 : 440}
               reducedMotion={reducedMotion}
             />
-            {sceneMode === 'cosmos' && (
-              <NeuralCore
-                position={isMobile ? [0.65, 1.7, -2.1] : [2.35, 0.05, 0]}
-                scale={isMobile ? 0.6 : 0.96}
-                scrollProgressRef={scrollProgressRef}
-                reducedMotion={reducedMotion}
-                isMobile={isMobile}
-              />
-            )}
-            {sceneMode === 'meridian' && (
-              <PrecisionMeridian
-                position={isMobile ? [0.65, 1.7, -2.1] : [2.35, 0.05, 0]}
-                scale={isMobile ? 0.6 : 0.96}
-                scrollProgressRef={scrollProgressRef}
-                reducedMotion={reducedMotion}
-                isMobile={isMobile}
-              />
-            )}
-            {sceneMode === 'wave' && (
-              <KineticWaveField
-                scrollProgressRef={scrollProgressRef}
-                reducedMotion={reducedMotion}
-                isMobile={isMobile}
-              />
-            )}
+            <PrecisionMeridian
+              position={isMobile ? [0.65, 1.7, -2.1] : [2.35, 0.05, 0]}
+              scale={isMobile ? 0.6 : 0.96}
+              scrollProgressRef={scrollProgressRef}
+              reducedMotion={reducedMotion}
+              isMobile={isMobile}
+            />
             <IdentityMonoliths
               position={isMobile ? [0, 0.6, -7.8] : [-2.65, 0.05, -7.2]}
               reducedMotion={reducedMotion}

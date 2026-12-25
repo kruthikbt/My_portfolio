@@ -3,7 +3,6 @@ import { MotionConfig } from 'framer-motion';
 import { UniverseCanvas } from './components/three/UniverseCanvas';
 import { Navbar } from './components/layout/Navbar';
 import { SectorRail } from './components/layout/SectorRail';
-import { SceneSwitcher } from './components/layout/SceneSwitcher';
 import { Footer } from './components/layout/Footer';
 import { ScrollProgressBar } from './components/ui/ScrollProgressBar';
 import { HomePage } from './pages/HomePage';
@@ -18,7 +17,6 @@ export function App() {
   const reducedMotion =
     manualReducedMotion !== null ? manualReducedMotion : prefersReducedMotion;
 
-  const [sceneMode, setSceneMode] = useState('meridian');
   const [activeSkillDomain, setActiveSkillDomain] = useState('ai-ml');
   const [activeProjectCategory, setActiveProjectCategory] = useState('All');
 
@@ -34,7 +32,6 @@ export function App() {
         <ScrollProgressBar />
 
         <UniverseCanvas
-          sceneMode={sceneMode}
           scrollProgressRef={scrollProgressRef}
           activeSkillDomain={activeSkillDomain}
           activeProjectCategory={activeProjectCategory}
@@ -52,11 +49,7 @@ export function App() {
           activeSector={activeSector}
           reducedMotion={reducedMotion}
           onToggleMotion={() => setManualReducedMotion((prev) => !(prev ?? reducedMotion))}
-          sceneMode={sceneMode}
-          onChangeSceneMode={setSceneMode}
         />
-
-        <SceneSwitcher sceneMode={sceneMode} onChangeMode={setSceneMode} />
 
         <SectorRail activeSector={activeSector} reducedMotion={reducedMotion} />
 

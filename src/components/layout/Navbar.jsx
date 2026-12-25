@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BrandEmblem } from '../../assets/universeSvg';
 import { MenuIcon, SparkleOrbitIcon } from '../../assets/icons';
-import { PROFILE, SCENE_MODES, UNIVERSE_SECTORS } from '../../data/portfolioData';
+import { PROFILE, UNIVERSE_SECTORS } from '../../data/portfolioData';
 
 /**
  * Transparent floating pill-shaped navigation bar containing:
@@ -12,8 +12,6 @@ export function Navbar({
   activeSector,
   reducedMotion,
   onToggleMotion,
-  sceneMode,
-  onChangeSceneMode,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -134,41 +132,17 @@ export function Navbar({
               })}
             </ul>
 
-            <div className="mt-3 pt-3 border-t border-white/10 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-mono-tech text-slate-400">
-                  {PROFILE.coordinates}
-                </span>
-                <button
-                  type="button"
-                  onClick={onToggleMotion}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-mono-tech text-cyan-200 cursor-pointer"
-                >
-                  {reducedMotion ? 'Motion: Calm' : 'Motion: Live 3D'}
-                </button>
-              </div>
-
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-mono-tech text-slate-400">
-                  Scene Style
-                </span>
-                <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1">
-                  {SCENE_MODES.map((mode) => (
-                    <button
-                      key={mode.id}
-                      type="button"
-                      onClick={() => onChangeSceneMode(mode.id)}
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-medium cursor-pointer transition-colors ${
-                        sceneMode === mode.id
-                          ? 'bg-cyan-400/20 text-cyan-200'
-                          : 'text-slate-400 hover:text-slate-200'
-                      }`}
-                    >
-                      {mode.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
+            <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+              <span className="text-xs font-mono-tech text-slate-400">
+                {PROFILE.coordinates}
+              </span>
+              <button
+                type="button"
+                onClick={onToggleMotion}
+                className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-mono-tech text-cyan-200 cursor-pointer"
+              >
+                {reducedMotion ? 'Motion: Calm' : 'Motion: Live 3D'}
+              </button>
             </div>
           </motion.div>
         )}

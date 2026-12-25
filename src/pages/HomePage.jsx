@@ -65,7 +65,7 @@ export function HomePage({
         onSelectCategory={onSelectProjectCategory}
         onInspectProject={setSelectedProject}
       />
-      <JourneySection />
+      <JourneySection reducedMotion={reducedMotion} />
       <ContactSection />
 
       <ProjectModal
