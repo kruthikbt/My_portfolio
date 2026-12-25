@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Badge } from './Badge';
+import { MilestoneImage } from './MilestoneImage';
 import { MenuIcon } from '../../assets/icons';
-import { ShowcaseCardArtwork } from '../../data/showcaseCards';
 
 /**
  * Full-size card preview modal for certificates & workshop photos with accessible Close button.
@@ -37,7 +37,7 @@ export function ShowcaseCardModal({ card, onClose, reducedMotion = false }) {
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: reducedMotion ? 0.05 : 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-surface relative w-full max-w-2xl rounded-3xl border border-cyan-400/35 p-5 sm:p-7 shadow-[0_24px_80px_rgba(2,6,23,0.9)]"
+            className="glass-surface relative w-full max-w-3xl rounded-3xl border border-cyan-400/35 p-5 sm:p-7 shadow-[0_24px_80px_rgba(2,6,23,0.9)]"
           >
             <div className="flex items-start justify-between gap-4 mb-4">
               <div className="space-y-1.5">
@@ -45,7 +45,7 @@ export function ShowcaseCardModal({ card, onClose, reducedMotion = false }) {
                   <Badge tone={card.type === 'Certificate' ? 'cyan' : 'violet'}>
                     {card.type}
                   </Badge>
-                  <Badge tone="slate">{card.year}</Badge>
+                  {card.year && <Badge tone="slate">{card.year}</Badge>}
                 </div>
                 <h3 id="showcase-modal-title" className="text-xl sm:text-2xl font-bold text-slate-50">
                   {card.title}
@@ -64,15 +64,19 @@ export function ShowcaseCardModal({ card, onClose, reducedMotion = false }) {
             </div>
 
             <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#040a18]">
-              <ShowcaseCardArtwork card={card} className="w-full h-full object-cover" />
+              <MilestoneImage card={card} fit="contain" />
             </div>
 
-            <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-slate-300">
-              <p>{card.subtitle}</p>
-              <span className="font-mono-tech text-xs text-cyan-300 shrink-0">
-                {card.issuer}
-              </span>
-            </div>
+            {(card.subtitle || card.issuer) && (
+              <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-slate-300">
+                {card.subtitle && <p>{card.subtitle}</p>}
+                {card.issuer && (
+                  <span className="font-mono-tech text-xs text-cyan-300 shrink-0">
+                    {card.issuer}
+                  </span>
+                )}
+              </div>
+            )}
           </motion.div>
         </motion.div>
       )}

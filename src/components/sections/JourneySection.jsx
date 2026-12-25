@@ -4,15 +4,16 @@ import { GlassPanel } from '../ui/GlassPanel';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Badge } from '../ui/Badge';
 import { GlowButton } from '../ui/GlowButton';
+import { MilestoneImage } from '../ui/MilestoneImage';
 import { ShowcaseCardModal } from '../ui/ShowcaseCardModal';
 import { SparkleOrbitIcon } from '../../assets/icons';
 import { HeroExplodingCube } from '../three/HeroExplodingCube';
-import { HERO_SHOWCASE_CARDS, JOURNEY_MILESTONES } from '../../data/portfolioData';
-import { ShowcaseCardArtwork } from '../../data/showcaseCards';
+import { JOURNEY_MILESTONES } from '../../data/portfolioData';
+import { MILESTONE_CARDS } from '../../data/milestonesData';
 
 /**
  * Sector 05: Journey — Engineering progression plus "Unbox my Journey"
- * where a 125-cube (5x5x5) cluster bursts into 10 certificate & workshop cards.
+ * where a 125-cube (5x5x5) cluster bursts into certificate & workshop cards.
  */
 export function JourneySection({ reducedMotion = false }) {
   const [phase, setPhase] = useState('cube'); // 'cube' | 'bursting' | 'grid'
@@ -91,8 +92,8 @@ export function JourneySection({ reducedMotion = false }) {
                     </h3>
                     <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed">
                       Every skill and milestone connects like modular blocks inside a single
-                      system. Drag the 125-cube cluster to rotate, and click it to unbox 5
-                      certificates and 5 workshop highlights.
+                      system. Drag the 125-cube cluster to rotate, and click it to unbox my
+                      certificates and workshop milestones.
                     </p>
                   </div>
 
@@ -117,10 +118,10 @@ export function JourneySection({ reducedMotion = false }) {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
                       <p className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-cyan-300">
-                        Unbox my Journey // 10 Unboxed Highlights
+                        Unbox my Journey // {MILESTONE_CARDS.length} Milestones
                       </p>
                       <h3 className="mt-1 text-xl sm:text-2xl font-bold text-slate-50">
-                        5 Certificates &amp; 5 Workshop Photos
+                        Certificates &amp; Workshop Highlights
                       </h3>
                     </div>
 
@@ -134,12 +135,12 @@ export function JourneySection({ reducedMotion = false }) {
                     </GlowButton>
                   </div>
 
-                  {/* 2-column scrollable grid on phones, neat 5x2 grid on desktop */}
+                  {/* 2-column scrollable grid on phones, neat responsive grid on desktop */}
                   <div
                     aria-label="Certificates and workshop photos"
-                    className="grid grid-cols-2 max-h-[58vh] overflow-y-auto pr-1 sm:max-h-none sm:overflow-visible sm:pr-0 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
+                    className="grid grid-cols-2 max-h-[58vh] overflow-y-auto pr-1 sm:max-h-none sm:overflow-visible sm:pr-0 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"
                   >
-                    {HERO_SHOWCASE_CARDS.map((card, idx) => (
+                    {MILESTONE_CARDS.map((card, idx) => (
                       <motion.button
                         key={card.id}
                         type="button"
@@ -152,14 +153,14 @@ export function JourneySection({ reducedMotion = false }) {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         transition={{
                           duration: reducedMotion ? 0.05 : 0.42,
-                          delay: reducedMotion ? 0 : idx * 0.045,
+                          delay: reducedMotion ? 0 : idx * 0.055,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                         whileHover={reducedMotion ? undefined : { y: -4 }}
                         className="glass-surface glass-surface-interactive text-left rounded-2xl p-2.5 sm:p-3 flex flex-col gap-2.5 cursor-pointer focus-visible:outline-cyan-400"
                       >
                         <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[#040a18]">
-                          <ShowcaseCardArtwork card={card} className="w-full h-full object-cover" />
+                          <MilestoneImage card={card} fit="cover" />
                         </div>
 
                         <div className="space-y-1 px-0.5">
